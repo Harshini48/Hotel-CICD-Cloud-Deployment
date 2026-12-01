@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Our Story | Chennai Heritage Resort{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="page-hero page-hero--about">
+        <img src="{{ url_for('static', filename='images/heritage-architecture.jpg') }}" alt="Heritage-inspired resort architecture set among tropical greenery">
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__copy page-wrap"><p class="eyebrow eyebrow--light">Our story</p><h1>Hospitality with<br><em>a sense of place.</em></h1><p>Inspired by the enduring beauty, generosity and artistry of Tamil Nadu.</p></div>
+    </section>
+    <section class="story-section page-wrap">
+        <div class="story-section__side"><p class="eyebrow">A welcome that stays with you</p><span class="story-section__stamp" aria-hidden="true">CH<br><small>EST. WITH CARE</small></span></div>
+        <div class="story-section__main"><h2>Not just a place to stay.<br>A place to <em>belong.</em></h2><p>We imagined a retreat that feels connected to its surroundings: to the rhythm of the coast, the craft of local makers and the warmth of a truly personal welcome. Chennai Heritage Resort brings these influences together in a setting designed for rest, discovery and time well spent.</p><p>Our approach is simple: honour what came before, care for the details of today, and make every guest feel genuinely at ease.</p><a class="text-link" href="{{ url_for('pages.experiences') }}">Explore the resort <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="about-image-pair page-wrap">
+        <figure><img src="{{ url_for('static', filename='images/heritage-suite.jpg') }}" alt="Warm, natural textures and carefully layered details inside a guest suite" loading="lazy"><figcaption>Craft, texture and a softer pace</figcaption></figure>
+        <figure><img src="{{ url_for('static', filename='images/garden-view.jpg') }}" alt="Greenery surrounding a peaceful resort garden" loading="lazy"><figcaption>Space to breathe, close to the coast</figcaption></figure>
+    </section>
+    <section class="values-section">
+        <div class="values-section__inner page-wrap"><div><p class="eyebrow eyebrow--light">The feeling behind it all</p><h2>Thoughtful by<br><em>nature.</em></h2></div><div class="values-list"><article><span>01</span><div><h3>Rooted in culture</h3><p>Local character in the architecture, flavours and everyday details.</p></div></article><article><span>02</span><div><h3>Generous in spirit</h3><p>Warm, attentive hospitality that gives you room to be yourself.</p></div></article><article><span>03</span><div><h3>Made for balance</h3><p>A restorative setting for meaningful connection and unhurried rest.</p></div></article></div></div>
+    </section>
+    <section class="inner-intro page-wrap"><p class="eyebrow">A stay with room for everything</p><h2>Small details.<br><em>Considered comforts.</em></h2><p>Find a pool tucked into the gardens, seasonal dining, restorative wellness, generous gathering spaces and the essentials that make a stay effortless.</p><a class="text-link" href="{{ url_for('pages.booking') }}">Plan your visit <span aria-hidden="true">↗</span></a></section>
+</main>
+{% endblock %}

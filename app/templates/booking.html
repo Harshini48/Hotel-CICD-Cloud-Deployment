@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Stay Enquiry | Chennai Heritage Resort{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="booking-page">
+        <div class="booking-page__visual">
+            <img src="{{ url_for('static', filename='images/heritage-suite.jpg') }}" alt="A serene heritage-inspired guest suite">
+            <div class="booking-page__visual-shade"></div>
+            <div class="booking-page__visual-copy"><p class="eyebrow eyebrow--light">A stay to look forward to</p><h1>Let’s begin<br><em>with a hello.</em></h1><p>Share a few details and our team will be in touch to help you plan your stay.</p></div>
+            <span class="booking-page__visual-caption">CHENNAI HERITAGE RESORT · TAMIL NADU</span>
+        </div>
+        <div class="booking-page__form-wrap">
+            <div class="booking-form-heading"><p class="eyebrow">Stay enquiry</p><h2>Tell us what<br><em>you have in mind.</em></h2><p>Fields marked with * are required.</p></div>
+            {% if submitted %}
+            <div class="form-notice form-notice--success" role="status" aria-live="polite">
+                <span class="form-notice__icon" aria-hidden="true">✓</span>
+                <div><strong>Thank you, {{ values.get('name', 'guest') }}.</strong><p>Your stay enquiry has been received. Our team will be in touch to help you plan your stay. This enquiry does not confirm a reservation.</p></div>
+            </div>
+            {% endif %}
+            {% if errors %}<div class="form-notice form-notice--error" role="alert"><strong>Please review your enquiry:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+            <form class="booking-form" method="post" action="{{ url_for('pages.booking') }}" novalidate>
+                <div class="form-grid">
+                    <label class="form-grid__full" for="guest-name">Full name *<input id="guest-name" name="name" autocomplete="name" value="{{ values.get('name', '') }}" required></label>
+                    <label for="guest-email">Email address *<input id="guest-email" name="email" type="email" autocomplete="email" value="{{ values.get('email', '') }}" required></label>
+                    <label for="guest-phone">Phone number *<input id="guest-phone" name="phone" type="tel" autocomplete="tel" value="{{ values.get('phone', '') }}" required></label>
+                    <label for="check-in">Check-in *<input id="check-in" name="check_in" type="date" value="{{ values.get('check_in', '') }}" required></label>
+                    <label for="check-out">Check-out *<input id="check-out" name="check_out" type="date" value="{{ values.get('check_out', '') }}" required></label>
+                    <label for="guest-count">Guests *<select id="guest-count" name="guests" required><option value="">Select</option>{% for count in range(1, 5) %}<option value="{{ count }}" {% if values.get('guests', '2') == count|string %}selected{% endif %}>{{ count }} {{ 'guest' if count == 1 else 'guests' }}</option>{% endfor %}</select></label>
+                    <label for="room-category">Room category *<select id="room-category" name="room" required><option value="">Choose a room</option>{% for room in rooms %}<option value="{{ room.slug }}" {% if selected_room == room.slug %}selected{% endif %}>{{ room.name }} · {{ room.price }} / night</option>{% endfor %}</select></label>
+                    <label class="form-grid__full" for="requests">Special requests <textarea id="requests" name="requests" rows="4" placeholder="Anything you would like us to know?">{{ values.get('requests', '') }}</textarea></label>
+                </div>
+                <button class="button button--forest booking-submit" type="submit">Send stay enquiry <span aria-hidden="true">→</span></button>
+                <p class="form-disclaimer">Sending an enquiry does not confirm a reservation. Our team will follow up to discuss availability.</p>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

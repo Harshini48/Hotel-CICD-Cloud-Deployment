@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Contact | Chennai Heritage Resort{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="page-hero page-hero--contact">
+        <img src="{{ url_for('static', filename='images/garden-view.jpg') }}" alt="Green gardens and a peaceful retreat at Chennai Heritage Resort">
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__copy page-wrap"><p class="eyebrow eyebrow--light">We’re here to help</p><h1>Let’s make your<br><em>stay special.</em></h1><p>Questions, plans or a little inspiration — we’d love to hear from you.</p></div>
+    </section>
+    <section class="contact-layout page-wrap">
+        <div class="contact-details">
+            <p class="eyebrow">Get in touch</p><h2>A warm welcome<br>starts <em>here.</em></h2>
+            <div class="contact-detail"><span>Visit</span><p>ECR Road<br>Chennai, Tamil Nadu, India</p></div>
+            <div class="contact-detail"><span>Call</span><a href="tel:+914400000000">+91 44 0000 0000</a></div>
+            <div class="contact-detail"><span>Write</span><a href="mailto:reservations@example.com">reservations@example.com</a></div>
+            <p class="demo-note">Contact details shown are placeholders for this frontend demonstration.</p>
+        </div>
+        <div class="contact-form-panel">
+            <p class="eyebrow">Send us a note</p>
+            {% if submitted %}<div class="form-notice form-notice--success" role="status" aria-live="polite">Thank you. Your message has been received, and our team will be in touch.</div>{% endif %}
+            {% if errors %}<div class="form-notice form-notice--error" role="alert"><strong>Please review your message:</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+            <form class="stacked-form" method="post" action="{{ url_for('pages.contact') }}">
+                <label for="contact-name">Your name<input id="contact-name" name="name" autocomplete="name" value="{{ values.get('name', '') }}" required></label>
+                <label for="contact-email">Email address<input id="contact-email" name="email" type="email" autocomplete="email" value="{{ values.get('email', '') }}" required></label>
+                <label for="contact-message">How can we help?<textarea id="contact-message" name="message" rows="5" required>{{ values.get('message', '') }}</textarea></label>
+                <button class="button button--forest" type="submit">Send an enquiry <span aria-hidden="true">→</span></button>
+            </form>
+        </div>
+    </section>
+    <section class="map-placeholder page-wrap" aria-label="Location map placeholder">
+        <div class="map-placeholder__pattern"></div><div class="map-pin" aria-hidden="true">✳</div>
+        <div class="map-card"><p class="eyebrow">Find us on the coast</p><h2>Chennai, Tamil Nadu</h2><p>ECR Road · Exact location details to be added</p></div>
+        <span class="map-placeholder__label">LOCATION PREVIEW</span>
+    </section>
+</main>
+{% endblock %}

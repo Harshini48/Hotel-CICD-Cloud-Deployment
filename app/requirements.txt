@@ -1,0 +1,5 @@
+Flask
+psycopg2-binary
+python-dotenv
+gunicorn
+prometheus-client>=0.20,<1.0

@@ -1,0 +1,21 @@
+.env*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Terraform local state, working directories, plans, and variable files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log
+crash.*.log
+
+# Local tooling and editor files
+.DS_Store
+.idea/
+.vscode/

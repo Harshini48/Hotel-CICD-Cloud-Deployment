@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Experiences | Chennai Heritage Resort{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="page-hero page-hero--experiences">
+        <img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="An intimate dining room glowing in the evening light">
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__copy page-wrap"><p class="eyebrow eyebrow--light">Find your rhythm</p><h1>Days that unfold<br><em>beautifully.</em></h1><p>Meaningful moments, at your own pace — from the first cup of coffee to the last light by the pool.</p></div>
+    </section>
+    <section class="inner-intro page-wrap"><p class="eyebrow">A little of everything, nothing in a hurry</p><h2>Make the day <em>your own.</em></h2><p>Stay close to what restores you. Our experiences are designed to feel personal, grounded and wonderfully unhurried.</p></section>
+    <section class="experience-list page-wrap">
+        <article class="experience-row"><div class="experience-row__image"><img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="An intimate restaurant setting ready for a leisurely dinner" loading="lazy"><span>01</span></div><div class="experience-row__copy"><p class="eyebrow">Gather around</p><h2>Traditional dining</h2><p>Discover generous South Indian flavours, seasonal ingredients and recipes that honour the region’s rich culinary heritage.</p><a class="text-link" href="{{ url_for('pages.contact') }}">Ask about dining <span aria-hidden="true">↗</span></a></div></article>
+        <article class="experience-row experience-row--reverse"><div class="experience-row__image"><img src="{{ url_for('static', filename='images/spa.jpg') }}" alt="Calm spa interior ready for a restorative treatment" loading="lazy"><span>02</span></div><div class="experience-row__copy"><p class="eyebrow">Return to yourself</p><h2>Spa &amp; wellness</h2><p>Let the day soften with calming therapies, quiet rituals and a wellness approach inspired by generations of care.</p><a class="text-link" href="{{ url_for('pages.contact') }}">Ask about wellness <span aria-hidden="true">↗</span></a></div></article>
+        <article class="experience-row"><div class="experience-row__image"><img src="{{ url_for('static', filename='images/heritage-architecture.jpg') }}" alt="Heritage architecture and planting creating a sense of place" loading="lazy"><span>03</span></div><div class="experience-row__copy"><p class="eyebrow">Stories close to home</p><h2>Culture &amp; craft</h2><p>Connect with the living traditions of Tamil Nadu through local artistry, thoughtful details and the stories behind them.</p><a class="text-link" href="{{ url_for('pages.contact') }}">Plan an experience <span aria-hidden="true">↗</span></a></div></article>
+        <article class="experience-row experience-row--reverse"><div class="experience-row__image"><img src="{{ url_for('static', filename='images/hero-resort.jpg') }}" alt="A peaceful pool framed by lush tropical planting" loading="lazy"><span>04</span></div><div class="experience-row__copy"><p class="eyebrow">A slower afternoon</p><h2>Pool &amp; garden</h2><p>Find a favourite lounger, drift between shade and sunshine, and let the gardens set the pace.</p><a class="text-link" href="{{ url_for('pages.booking') }}">Enquire about a stay <span aria-hidden="true">↗</span></a></div></article>
+    </section>
+    <section class="closing-cta closing-cta--compact"><div class="closing-cta__inner"><p class="eyebrow eyebrow--light">Make time for what matters</p><h2>Come as you are.<br><em>Leave restored.</em></h2><a class="button button--gold" href="{{ url_for('pages.booking') }}">Plan your stay <span aria-hidden="true">↗</span></a></div></section>
+</main>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Chennai Heritage Resort | A quieter kind of luxury{% endblock %}
+
+{% block content %}
+<main>
+    <section class="home-hero">
+        <img class="home-hero__image" src="{{ url_for('static', filename='images/hero-resort.jpg') }}" alt="A tranquil resort pool surrounded by palms and tropical greenery">
+        <div class="home-hero__shade"></div>
+        <div class="home-hero__content page-wrap">
+            <p class="eyebrow eyebrow--light">A coastal sanctuary · Chennai, India</p>
+            <h1>Where heritage<br>finds its <em>horizon.</em></h1>
+            <p class="home-hero__intro">Step into a more gracious rhythm, shaped by the spirit of Tamil Nadu and the quiet luxury of thoughtful hospitality.</p>
+            <a class="button button--gold" href="{{ url_for('pages.booking') }}">Discover your stay <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-caption"><span class="hero-caption__rule"></span> A retreat on Chennai’s storied coast</div>
+        <a class="hero-scroll" href="#welcome"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="booking-strip" aria-label="Check availability">
+        <div class="booking-strip__label"><span class="booking-strip__mark" aria-hidden="true">✳</span><span>Begin your<br>stay</span></div>
+        <form class="availability-form" action="{{ url_for('pages.booking') }}" method="get">
+            <label>Arrival<input type="date" name="check_in" required></label>
+            <label>Departure<input type="date" name="check_out" required></label>
+            <label>Guests<select name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
+            <button class="button button--forest" type="submit">Enquire now <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+
+    <section class="section section--welcome" id="welcome">
+        <div class="welcome-copy">
+            <p class="eyebrow">A sense of place</p>
+            <h2>Rooted in <em>tradition.</em><br>Made for <em>you.</em></h2>
+            <p>At Chennai Heritage Resort, every detail tells a story. Carved wood, sun-warmed stone, and the generous welcome of the South come together in a place that feels both beautifully familiar and entirely your own.</p>
+            <a class="text-link" href="{{ url_for('pages.about') }}">Our story <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="welcome-image">
+            <img src="{{ url_for('static', filename='images/heritage-architecture.jpg') }}" alt="Grand heritage-inspired resort architecture with warm stone and tropical planting" loading="lazy">
+            <figcaption><span>01</span> An architecture of welcome</figcaption>
+        </figure>
+        <div class="welcome-note">A little more<br><em>meaningful.</em></div>
+    </section>
+
+    <section class="section section--rooms">
+        <div class="section-heading page-wrap">
+            <div><p class="eyebrow">Rest, beautifully</p><h2>Rooms with a <em>story.</em></h2></div>
+            <a class="text-link" href="{{ url_for('pages.rooms') }}">Explore all rooms <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="room-grid page-wrap">
+            {% for room in rooms %}
+            <article class="room-card">
+                <a class="room-card__image" href="{{ url_for('pages.booking', room=room.slug) }}" aria-label="Enquire about {{ room.name }}">
+                    <img src="{{ url_for('static', filename='images/' ~ room.image) }}" alt="{{ room.alt }}" loading="lazy">
+                    <span class="room-card__number">0{{ loop.index }}</span>
+                    <span class="room-card__arrow" aria-hidden="true">↗</span>
+                </a>
+                <div class="room-card__details">
+                    <div class="room-card__title"><h3>{{ room.name }}</h3><span>{{ room.price }} <small>/ night</small></span></div>
+                    <p>{{ room.description }}</p>
+                    <div class="room-card__meta"><span>{{ room.capacity }}</span><span>{{ room.size }}</span></div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="experience-band">
+        <img src="{{ url_for('static', filename='images/dining.jpg') }}" alt="Warmly lit dining room set for an intimate dinner" loading="lazy">
+        <div class="experience-band__veil"></div>
+        <div class="experience-band__copy">
+            <p class="eyebrow eyebrow--light">The art of a good day</p>
+            <h2>Stay for the<br><em>moments.</em></h2>
+            <p>Slow lunches. A restorative ritual. Evenings made for one more story. Find your own way to unwind.</p>
+            <a class="button button--outline-light" href="{{ url_for('pages.experiences') }}">Explore experiences <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="experience-band__index">02 / 05</span>
+    </section>
+
+    <section class="section section--amenities">
+        <div class="section-heading page-wrap">
+            <div><p class="eyebrow">Considered comforts</p><h2>Everything, <em>in balance.</em></h2></div>
+            <p class="section-heading__aside">Thoughtful touches and gracious service, with room for the unexpected.</p>
+        </div>
+        <div class="amenity-grid page-wrap">
+            <article><span class="amenity-icon" aria-hidden="true">◌</span><h3>Pool &amp; gardens</h3><p>Unhurried afternoons in a lush, sunlit setting.</p></article>
+            <article><span class="amenity-icon" aria-hidden="true">✳</span><h3>Dining</h3><p>Seasonal South Indian flavours, served with care.</p></article>
+            <article><span class="amenity-icon" aria-hidden="true">⌁</span><h3>Spa &amp; wellness</h3><p>Restorative rituals inspired by ancient wisdom.</p></article>
+            <article><span class="amenity-icon" aria-hidden="true">⌂</span><h3>Gather &amp; meet</h3><p>Considered conference spaces for work and celebration.</p></article>
+            <article><span class="amenity-icon" aria-hidden="true">⌘</span><h3>Stay connected</h3><p>Complimentary Wi-Fi throughout your stay.</p></article>
+            <article><span class="amenity-icon" aria-hidden="true">◒</span><h3>Room service</h3><p>Thoughtful comforts, delivered to your door.</p></article>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <div class="quote-section__ornament" aria-hidden="true">“</div>
+        <p class="eyebrow eyebrow--light">The feeling stays · Sample guest reflections</p>
+        <div class="testimonial-grid">
+            <figure><blockquote>“The kind of place that reminds you how good it feels to slow down.”</blockquote><figcaption>Guest reflection · Sample copy</figcaption></figure>
+            <figure><blockquote>“A thoughtful welcome, a beautiful room, and nowhere else we needed to be.”</blockquote><figcaption>Guest reflection · Sample copy</figcaption></figure>
+            <figure><blockquote>“We came for a weekend and left already planning our next visit.”</blockquote><figcaption>Guest reflection · Sample copy</figcaption></figure>
+        </div>
+    </section>
+
+    <section class="section section--gallery page-wrap">
+        <div class="section-heading">
+            <div><p class="eyebrow">A glimpse of here</p><h2>Little details.<br><em>Lasting memories.</em></h2></div>
+            <a class="text-link" href="{{ url_for('pages.experiences') }}">See the resort <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-grid">
+            <img src="{{ url_for('static', filename='images/heritage-suite.jpg') }}" alt="Soft neutral tones and crafted details in a resort suite" loading="lazy">
+            <img src="{{ url_for('static', filename='images/spa.jpg') }}" alt="Serene spa setting prepared for a wellness treatment" loading="lazy">
+            <img src="{{ url_for('static', filename='images/garden-view.jpg') }}" alt="A green garden retreat at the resort" loading="lazy">
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div class="closing-cta__inner">
+            <p class="eyebrow eyebrow--light">Your Chennai story begins here</p>
+            <h2>Make room for<br><em>something lovely.</em></h2>
+            <a class="button button--gold" href="{{ url_for('pages.booking') }}">Plan your stay <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+</main>
+{% endblock %}

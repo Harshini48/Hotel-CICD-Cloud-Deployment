@@ -1,0 +1,14 @@
+# Replace with a region available to your Azure for Students subscription.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "REPLACE_WITH_ALLOWED_REGION"
+name_prefix     = "hotel-cicd"
+# Set to your current public IPv4 address to allow Terraform to write the
+# generated database secret through Key Vault's IP-restricted public endpoint.
+terraform_admin_ip = ""
+
+# First apply: keep false, create the registry/infrastructure, then build and
+# push an image. Set this true and provide the pushed image URL for the next apply.
+enable_container_app = false
+container_image      = ""
+postgres_version     = "16"
+postgres_sku_name    = "B_Standard_B1ms"

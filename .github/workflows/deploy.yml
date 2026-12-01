@@ -1,0 +1,129 @@
+name: Deploy to Azure Container Apps
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Check out the commit that passed CI
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and push the verified commit
+        id: image
+        env:
+          ACR_NAME: ${{ vars.AZURE_ACR_NAME }}
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          registry="${ACR_NAME}.azurecr.io"
+          image="${registry}/hotel-app:${IMAGE_TAG}"
+          az acr login --name "$ACR_NAME"
+          docker build --pull --tag "$image" .
+          docker push "$image"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy revision, verify health, and shift traffic
+        env:
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          APP_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
+          IMAGE: ${{ steps.image.outputs.image }}
+          REVISION_SUFFIX: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          previous_revision="$(az containerapp show \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --query properties.latestReadyRevisionName \
+            --output tsv)"
+          new_revision=""
+
+          rollback_on_failure() {
+            result=$?
+            if [[ "$result" -ne 0 && -n "$previous_revision" ]]; then
+              echo "Deployment failed; restoring traffic to ${previous_revision}."
+              if [[ -n "$new_revision" ]]; then
+                az containerapp ingress traffic set \
+                  --name "$APP_NAME" \
+                  --resource-group "$RESOURCE_GROUP" \
+                  --revision-weight "${previous_revision}=100" "${new_revision}=0" \
+                  || echo "::error::Automatic traffic rollback failed; use the runbook."
+              fi
+            fi
+          }
+          trap rollback_on_failure EXIT
+
+          if [[ -z "$previous_revision" || "$previous_revision" == "None" ]]; then
+            echo "::error::No previously ready revision exists to protect traffic."
+            exit 1
+          fi
+
+          az containerapp update \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --image "$IMAGE" \
+            --revision-suffix "${REVISION_SUFFIX:0:12}"
+
+          new_revision="$(az containerapp show \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --query properties.latestRevisionName \
+            --output tsv)"
+          revision_fqdn="$(az containerapp revision show \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --revision "$new_revision" \
+            --query properties.fqdn \
+            --output tsv)"
+
+          healthy=false
+          for attempt in $(seq 1 24); do
+            if curl --fail --silent --show-error --max-time 5 \
+              "https://${revision_fqdn}/health"; then
+              healthy=true
+              break
+            fi
+            echo "Revision health check attempt ${attempt}/24 failed."
+            sleep 10
+          done
+          if [[ "$healthy" != "true" ]]; then
+            echo "::error::New revision did not pass /health; traffic will be rolled back."
+            exit 1
+          fi
+
+          az containerapp ingress traffic set \
+            --name "$APP_NAME" \
+            --resource-group "$RESOURCE_GROUP" \
+            --revision-weight "${new_revision}=100" "${previous_revision}=0"
+          echo "Deployment healthy; ${new_revision} now receives all traffic."
